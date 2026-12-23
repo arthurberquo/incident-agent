@@ -1,0 +1,43 @@
+{
+  "expected": {
+    "status": "finished",
+    "steps": 7,
+    "flights": 16000,
+    "quarantine": 8000,
+    "tickets": 2
+  },
+  "kill_points": 29,
+  "different": {
+    "Saved state only": {
+      "during 2": {
+        "status": "finished",
+        "steps": 7,
+        "flights": 16000,
+        "quarantine": 8000,
+        "tickets": 3
+      },
+      "after 2": {
+        "status": "finished",
+        "steps": 7,
+        "flights": 16000,
+        "quarantine": 8000,
+        "tickets": 3
+      },
+      "during 5": {
+        "status": "finished",
+        "steps": 7,
+        "flights": 16000,
+        "quarantine": 8000,
+        "tickets": 3
+      },
+      "after 5": {
+        "status": "finished",
+        "steps": 7,
+        "flights": 16000,
+        "quarantine": 8000,
+        "tickets": 3
+      }
+    },
+    "Saved state + action ledger": {}
+  }
+}
