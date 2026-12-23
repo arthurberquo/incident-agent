@@ -51,4 +51,15 @@ def run_once(
     The point is the transaction. If the effect were committed before the ledger row, a
     crash between the two would repeat it. In the other order, it would be lost.
     """
-    raise NotImplementedError("run_once, in src/incident_agent/warehouse.py")
+    row = connection.execute("SELECT result FROM ledger WHERE key = ?", [key]).fetchone()
+    if row:
+        return json.loads(row[0])
+    connection.execute("BEGIN")
+    try:
+        result = effect()
+        connection.execute("INSERT INTO ledger VALUES (?, ?)", [key, json.dumps(result)])
+        connection.execute("COMMIT")
+    except BaseException:
+        connection.execute("ROLLBACK")
+        raise
+    return result

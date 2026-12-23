@@ -48,7 +48,11 @@ def approval_covers(request: dict[str, Any], answer: Any) -> bool:
     The key is what stops an approval for January from being used to quarantine March.
     Anything else, including a missing field, is a no.
     """
-    raise NotImplementedError("approval_covers, in src/incident_agent/agent.py")
+    return (
+        isinstance(answer, dict)
+        and answer.get("approved") is True
+        and answer.get("key") == request["key"]
+    )
 
 
 def no_crash(point: str) -> None:
