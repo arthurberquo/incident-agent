@@ -1,0 +1,4 @@
+data/flights.parquet is a sample of 4,000 flights per month, December 2019 to May 2020,
+from the VRA (Voo Regular Ativo) open data of ANAC, the Brazilian civil aviation agency
+(https://sistemas.anac.gov.br/dadosabertos). Column names and valid status values were
+translated to English. The broken values of February and March 2020 are as published.
